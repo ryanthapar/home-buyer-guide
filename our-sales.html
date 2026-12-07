@@ -58,6 +58,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,att
 const YEARS=[...new Set(D.map(o=>o.year))].sort();
 const activeYears=new Set(YEARS);
 const sideOn={Seller:true,Buyer:true};
+if(/[?&]side=buyer/i.test(location.search)){sideOn.Seller=false;document.getElementById('fSeller').checked=false}
 yrs.textContent=YEARS.join(', ');
 const markers={};
 D.forEach(o=>{
