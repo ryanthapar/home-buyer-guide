@@ -1543,13 +1543,40 @@ function renderBra(){
 }
 function buildBra(){
   const ck=ckLoad(); let n=300;
-  const qs=["Show me the commission clause in dollars on a home like the ones we are looking at.","What happens if the seller's side offers less than the amount in this agreement?","How many days is the holdover, and which homes does it apply to?","How can I end this agreement early, and what does it cost?","Do you or the brokerage receive any referral fees, and will you tell me when you do?","Who is my agent at the brokerage, and who covers for them?","Can we add a shorter term or a named area in a schedule?"];
-  $('#braTop').innerHTML=`<div class="note warn" style="margin:0 0 20px;max-width:78ch"><strong>Use your current form.</strong> This walkthrough follows the clause order of OREA Form 300 as it was revised in 2020, which refers to the old Real Estate and Business Brokers Act. Ontario's new Trust in Real Estate Services Act took effect on December 1, 2023, and the form has been revised since, so clause numbers, pages and some wording will differ. Check each point against the form you will actually sign. The explanations are written in our own words and are not legal advice.</div>
+  const qs=[
+   ["Show me the commission clause in dollars on a home like the ones we are looking at.","Our rate is 2.5% of the purchase price. The dollar amount for your price is in \u201cOur terms\u201d at the top of this part."],
+   ["What happens if the seller's side offers less than the amount in this agreement?","We accept what the seller's side offers. You do not pay us the difference."],
+   ["How many days is the holdover, and which homes does it apply to?","180 days. It applies to homes you were introduced to while the agreement was in effect."],
+   ["How can I end this agreement early, and what does it cost?","Tell us if it is not working. We look at every request case by case, and any early release is confirmed in writing by the brokerage."],
+   ["Do you or the brokerage receive any referral fees, and will you tell me when you do?","No. We do not take referral fees from the mortgage brokers, lawyers, inspectors or builders we recommend."],
+   ["Who is my agent at the brokerage, and who covers for them?","The agent presenting this guide is your agent. If they are unavailable, another agent on the team steps in, and you get a reply the same day."],
+   ["Can we add a shorter term or a named area in a schedule?","Ask us before you sign. Any change to our standard terms is written into a schedule so it counts."]];
+  $('#braTop').innerHTML=`<div class="card" id="ourTerms" style="margin:0 0 20px;border-color:var(--accent)">
+    <p class="eyebrow" style="margin:0 0 4px">Our terms</p>
+    <h3 style="font-size:22px;margin:0 0 6px">What The Thapar Team asks you to sign</h3>
+    <p class="hint" style="margin:0;max-width:70ch">These are our standard terms, stated up front. The form you sign should show the same numbers. If it does not, stop and ask.</p>
+    <div class="pg">
+      <article class="pc"><div class="pt"><h4>Commission</h4></div><p class="pv">2.5% of the purchase price</p><p><span id="termEx"></span> In most sales this is paid out of what the seller's side offers, not by you directly.</p></article>
+      <article class="pc"><div class="pt"><h4>If the seller offers less</h4></div><p class="pv">We accept what is offered</p><p>If the seller's side offers less than 2.5%, or nothing, you do not pay us the difference.</p></article>
+      <article class="pc"><div class="pt"><h4>Term</h4></div><p class="pv">6 months</p><p>The agreement runs for six months from the day you sign. The expiry date is written on the form.</p></article>
+      <article class="pc"><div class="pt"><h4>Holdover</h4></div><p class="pv">180 days</p><p>If you buy a home you were introduced to during the term within 180 days after it ends, the commission still applies. Homes you find afterwards are not covered.</p></article>
+      <article class="pc"><div class="pt"><h4>Ending early</h4></div><p class="pv">Talk to us first</p><p>If it is not working, tell us. We look at every request case by case, and any early release is confirmed in writing by the brokerage.</p></article>
+      <article class="pc"><div class="pt"><h4>Referral fees</h4></div><p class="pv">None</p><p>We do not take referral fees from the mortgage brokers, lawyers, inspectors or builders we recommend.</p></article>
+      <article class="pc"><div class="pt"><h4>Who looks after you</h4></div><p class="pv">Your agent, backed by the team</p><p>If your agent is unavailable, another agent on the team steps in. You get a reply the same day.</p></article>
+    </div>
+  </div>
+  <div class="note warn" style="margin:0 0 20px;max-width:78ch"><strong>Use your current form.</strong> This walkthrough follows the clause order of OREA Form 300 as it was revised in 2020, which refers to the old Real Estate and Business Brokers Act. Ontario's new Trust in Real Estate Services Act took effect on December 1, 2023, and the form has been revised since, so clause numbers, pages and some wording will differ. Check each point against the form you will actually sign. The explanations are written in our own words and are not legal advice.</div>
    <div class="card" style="margin-bottom:16px"><h3 style="font-size:18px;margin:0 0 4px">Add photos of your copy</h3><p class="hint" style="margin:0 0 8px">The form belongs to the Ontario Real Estate Association and is licensed to its members, so it is not built into this page. Choose photos or screenshots of your copy, one per page, in order. They stay in this browser tab only and are not uploaded or saved.</p>
     <input type="file" id="braFile" accept="image/*" multiple aria-label="Photos of the form pages"><div id="braThumbs" class="fine" style="margin-top:8px"></div></div>`;
-  $('#braEnd').innerHTML=`<div class="card panel"><h3 style="font-size:20px;margin:0 0 8px">Questions to ask before signing</h3><ul class="ck">${qs.map(i=>{n++;const id='ck'+n;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-ck="${id}" ${ck[id]?'checked':''}><span>${i}</span></label></li>`}).join('')}</ul></div>
+  $('#braEnd').innerHTML=`<div class="card panel"><h3 style="font-size:20px;margin:0 0 4px">Questions to ask before signing, and our answers</h3><p class="hint" style="margin:0 0 12px">Ask any agent these. Here is how we answer them.</p><ul class="ck">${qs.map(([i,a])=>{n++;const id='ck'+n;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-ck="${id}" ${ck[id]?'checked':''}><span><strong style="font-weight:600">${i}</strong><br><span style="color:var(--ink-2)">${a}</span></span></label></li>`}).join('')}</ul></div>
    <p class="fine">Follows the clause order of OREA Form 300 (revised 2020). For the current rules, see summaries such as ${lk('https://arthurzhao.realtor/2026/04/05/article-147-buyer-representation-agreement-en/','this broker explainer')} and ${lk('https://www.getwhatyouwant.ca/real-estate-paperwork-explained-ontario-buyers','this buyer guide')}, then confirm with your brokerage and, if you want, a lawyer.</p>`;
+  updateTerms();
   renderBra();
+}
+function updateTerms(){
+  const el=$('#termEx'); if(!el) return;
+  const p=(typeof M!=='undefined'&&M&&M.price>0)?M.price:800000;
+  el.textContent=`On a ${fm(p)} home, that is ${fm(p*0.025)}.`;
 }
 function braThumbs(){
   $('#braThumbs').innerHTML=BR.imgs.length?BR.imgs.map((m,i)=>`Photo ${i+1}: ${m.name.replace(/</g,'')} <button type="button" class="btn ghost small" data-brm="${i}" aria-label="Remove photo ${i+1}">Remove</button>`).join('<br>'):'';
@@ -1793,6 +1820,7 @@ function update(){
   drawChart(R);
   updateIns();
   updateMap();
+  updateTerms();
 }
 
 function breakevenYear(R){
