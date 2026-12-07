@@ -472,7 +472,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
       <div>
         <p class="eyebrow">Part 12</p>
         <h2 id="s9h" tabindex="-1">Your buyer representation agreement</h2>
-        <p>The contract you sign with a brokerage before it makes offers for you. This walks through each clause in plain English, what to ask about, and where it sits on the form. Read it before you sign, ideally before you start touring homes.</p>
+        <p>The contract you sign with us before we make offers for you. We start with our terms, then walk through each clause in plain English: what it says, what to check, how we handle it, and where it sits on the form.</p>
       </div>
       <button type="button" class="btn ghost small" data-skip="foot">Skip to the end</button>
     </header>
@@ -1483,44 +1483,50 @@ $('#s8').addEventListener('submit',e=>e.preventDefault());
 /* ---------- Part 12: buyer representation agreement walkthrough ---------- */
 const BCL=[
  {k:"Top box",t:"Who is signing, for how long, and for what",pg:2,y:[0.19,0.72],
-  say:["This is a contract between you and the brokerage, not just the agent you like. If the agent leaves, the brokerage is still the one you signed with.","\"Exclusive and irrevocable\" means that for the term, this brokerage is the only one that represents you, and you cannot simply walk away from the deal mid-term.","The start and expiry dates set how long that lasts. The area and property type say what kind of home the agreement covers. Keep them realistic: a commission can be owed on any home that fits the description.","You also confirm you have not already signed with another brokerage."],
-  watch:["Is the expiry date what you discussed? Shorter is easier to get out of.","Are the property type and area broad enough to be useful, but not so broad they trap you?","Under current Ontario rules the expiry date must be easy to find on the first page and you initial beside it. The older form this walkthrough follows asks for initials only if the term is over six months. Check your own copy."]},
+  say:["This is a contract between you and the brokerage, not just the agent you like. If the agent leaves, the brokerage is still the one you signed with.","\"Exclusive and irrevocable\" means that for the term, this brokerage is the only one that represents you, and the agreement runs to the expiry date unless both sides agree in writing to end it sooner.","The start and expiry dates set how long that lasts. The area and property type say what kind of home the agreement covers. Keep them realistic: a commission can be owed on any home that fits the description.","You also confirm you have not already signed with another brokerage."],
+  watch:["Is the expiry date what you discussed?","Do the property type and area match the homes you are actually looking for, and nothing broader?","You initial beside the term only if it runs longer than six months."],
+  ours:["Our standard term is 6 months.","If something is not working before then, tell us. We look at every request to end early case by case, and any release is confirmed in writing by the brokerage."]},
  {k:"1 · Definitions",t:"What the words mean",pg:2,y:[0.725,0.87],
   say:["\"Buyer\" also covers anyone who rents instead of buys. \"Purchase\" includes swaps and options to buy.","The agreement also reaches your spouse, heirs and related companies, so buying through a numbered company or in a spouse's name does not get around it.","\"Related\" is defined broadly: a company where at least half the owners, directors or officers are the same people counts."],
-  watch:["If you plan to buy through a company or with a partner, ask the agent how this clause applies to you."]},
+  watch:["If you plan to buy through a company or with a partner, ask us how this clause applies to you."]},
  {k:"2 · Commission",t:"What the brokerage gets paid and who pays",pg:3,y:[0.04,0.48],
   say:["You agree the brokerage is paid for helping you buy. Most often the seller's side offers a commission to the brokerage, and the brokerage keeps it.","The form states a rate. If the seller's side offers less than that, or nothing, you pay the difference directly. The agent must tell you the amount offered as soon as practical.","The commission is due on the closing date, plus HST.","<b>Holdover:</b> if the agreement expires and you buy, within the stated number of days, a home you were shown or introduced to during the term, the commission is still owed. If you sign with a new brokerage after expiry, what you owe is reduced by what you pay them.","The commission is also owed if the deal falls through because of something you did or failed to do.","The agreement covers one purchase. If you lease a home first, it stays in force for a later purchase."],
-  watch:["What is the percentage or amount, and does it match what you discussed?","How many days is the holdover?","What happens if the seller's side offers less? Ask for an example in dollars.","The seller's side usually covers the commission, but any shortfall is yours. Ask the agent to run it on your numbers."]},
+  watch:["Does the percentage on the form match the 2.5% in our terms?","Does the holdover on the form say 180 days?","The pre-printed form says any shortfall is yours. See how we handle it below."],
+  ours:["Our rate is 2.5% of the purchase price, plus HST. The dollar amount for your price is in \u201cOur terms\u201d above.","If the seller's side offers less than 2.5%, or nothing, we accept what is offered. You do not pay us the difference, and we write that into the schedule of your agreement so it overrides the pre-printed wording.","Our holdover is 180 days, and it applies only to homes you were shown or introduced to during the term."]},
  {k:"3 · Representation",t:"What the brokerage will do for you, and where conflicts can arise",pg:3,y:[0.5,0.88],
   say:["You confirm you were given written information on the different kinds of agent relationships.","The brokerage will help you find a home and try to get your offer accepted.","You accept that you may not see every property. Your offer terms are kept private from other buyers. The brokerage may also work for other buyers who want the same homes, and you agree that is not a conflict.","You name the brokerage to receive formal notices for you on an offer.","<b>Multiple representation:</b> if the brokerage also represents the seller of a home you want, it must get your written consent before any offer. It then has to treat both sides evenly and share factual information about the home.","Even then, the brokerage will not say the seller will take less, that you would pay more, either side's motivation, or what price you should offer. It will not tell you about the other offers' terms.","The brokerage cannot receive notices for either side when it represents both."],
-  watch:["Ask how the brokerage handles it if one of its own listings is a home you want.","The newer rules use \"designated representation\", where individual agents are named. Check how your copy handles this."]},
+  watch:["Ask us how it works if one of our own listings is a home you want."]},
  {k:"4 · Referral",t:"Working only through the brokerage",pg:4,y:[0.12,0.27],
   say:["For the term, you work only with this brokerage and you deal honestly with them.","You must tell the brokerage right away about any home that catches your eye, however you found it: open house, a sign, online, or a builder's sales centre.","Your offers must go through the brokerage.","If you buy a matching home you found during the term, you owe the commission within five days of a written request."],
-  watch:["This includes homes you find on your own. See part 8 on registering with builders: tell your agent before you visit a sales centre alone."]},
+  watch:["This includes homes you find on your own, so tell us before you visit a builder's sales centre or an open house alone."],
+  ours:["Send us any home you spot, from any source. We book the showing within 24 to 48 hours of you asking.","New listings that match your search go to you as soon as they come on the market."]},
  {k:"5 · Indemnification",t:"The agent is not a home inspector",pg:4,y:[0.27,0.37],
   say:["Agents are trained in real estate but cannot judge the physical condition of a home.","The brokerage is not liable for defects, hidden or visible.","Information from the seller or listing brokerage may not be checked, and you rely on it at your own risk.","You were told to make your own enquiries."],
   watch:["This is why inspections and, on a condo, the status certificate matter. See part 10."]},
  {k:"6 · Finder's fee",t:"Other payments the brokerage may receive",pg:4,y:[0.37,0.43],
   say:["The brokerage may receive a referral fee or reward, for example from a company it recommends, on top of its commission.","By signing, you consent to the brokerage keeping it."],
-  watch:["Ask whether the brokerage gets paid for any referrals it makes to you, such as a mortgage broker, lawyer or inspector, and ask to be told when it happens."]},
+  watch:["Ask any brokerage whether it is paid for the referrals it makes to you, such as a mortgage broker, lawyer or inspector."],
+  ours:["We do not take referral fees from the mortgage brokers, lawyers, inspectors or builders we recommend."]},
  {k:"7 · Consumer reports",t:"Credit checks",pg:4,y:[0.43,0.49],
   say:["A report with credit or personal information may be used in connection with your purchase."],
   watch:[]},
  {k:"8 · Your information",t:"How your information is used",pg:4,y:[0.49,0.68],
   say:["You allow the brokerage to use your personal information to do its job: finding and assessing homes, advertising on your behalf, and giving details to people you hire, like lenders and inspectors.","Details of a home you buy through the brokerage may be kept and shared with the real estate board for reporting, appraisal and statistics.","That information may be stored on databases outside Canada, where it falls under local laws."],
-  watch:["If you are uneasy about any of this, ask who gets your information and for what."]},
+  watch:["If you are uneasy about any of this, ask us who gets your information and for what."]},
  {k:"9 · Conflicts",t:"Added terms win, and the paper is the whole deal",pg:4,y:[0.685,0.77],
   say:["Anything added to the agreement, usually in a schedule, overrides the pre-printed text if the two clash.","This written agreement is the entire deal. Promises made out loud do not count."],
-  watch:["If the agent promised something, such as a lower fee or an easy way out, ask for it to be written in."]},
+  watch:["If anything you were told differs from the pre-printed form, ask for it to be written in."],
+  ours:["Our standard terms are set out at the top of this part. Any change we agree with you goes into a schedule so it counts."]},
  {k:"10–11 · Heirs and electronic copies",t:"Who is bound, and signing electronically",pg:4,y:[0.775,0.88],
-  say:["If one of the signers dies, their heirs and estate are still bound.","The agreement and notices can be sent electronically, and electronic signatures count as originals.","Sending it back electronically confirms that you kept a copy."],
+  say:["The agreement carries over to a signer's heirs and estate.","The agreement and notices can be sent electronically, and electronic signatures count as originals.","Sending it back electronically confirms that you kept a copy."],
   watch:["Save your copy as soon as you sign."]},
  {k:"12–13 · E-signatures and schedules",t:"Where extra terms go",pg:5,y:[0.04,0.13],
   say:["You agree that an electronic signature is valid.","If a schedule or form is attached, it is named here and becomes part of the agreement."],
-  watch:["Anything you negotiate, such as a shorter term, one named property, or a way to end the agreement early, belongs in a schedule. Ask the brokerage whether it will agree."]},
+  watch:["Anything you negotiate, such as a shorter term or one named property, belongs in a schedule. Ask us before you sign."]},
  {k:"Signing",t:"What your signature means",pg:5,y:[0.165,0.7],
   say:["The brokerage states that it will represent you in finding a home and trying to get an offer accepted on terms you are happy with.","You sign to say you have read and understood it, and you sign \"under seal\", a formal way of showing you intend to be legally bound.","The salesperson declares they carry the insurance that Ontario's rules require.","At the end you acknowledge you received a copy. Make sure you really did."],
-  watch:["Do not sign until you have read the whole thing, including the clauses above.","Take a copy with you, and keep it where you can find it."]}
+  watch:["Read the whole form before you sign, including the clauses above.","Take a copy with you, and keep it where you can find it."],
+  ours:["We go through every clause with you before you sign, as we are doing now, and you leave with your copy.","After you sign, you get a reply from us the same day, and another agent on the team steps in if yours is unavailable."]}
 ];
 let BR={i:0,imgs:[],pgSel:{},hl:false};
 function wire(c){
@@ -1531,7 +1537,7 @@ function wire(c){
 }
 function braViz(c){
   const n=BR.imgs.length;
-  if(!n) return `<div class="bfig">${wire(c)}<p class="fine" style="margin:6px 0 0;text-align:center">Rough position on page ${c.pg-1} of the form. Add photos of your copy above to see the real page.</p></div>`;
+  if(!n) return `<div class="bfig">${wire(c)}<p class="fine" style="margin:6px 0 0;text-align:center">Rough position on page ${c.pg-1} of the form. </p></div>`;
   const def=Math.max(0,Math.min(n-1,c.pg-2));
   const sel=BR.pgSel[c.k]!==undefined?BR.pgSel[c.k]:def;
   const src=BR.imgs[sel].url;
@@ -1548,15 +1554,16 @@ function renderBra(){
    <div class="card panel"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:start" class="bgrid">
     <div><p class="eyebrow" style="margin-bottom:4px">${c.k}</p><h3 style="font-size:24px;margin:0 0 12px">${c.t}</h3>
      <h4 style="margin:0 0 4px">In plain English</h4>${ul(c.say)}
-     ${c.watch.length?`<h4 style="margin:16px 0 4px">What to ask or check</h4>${ul(c.watch)}`:''}</div>
+     ${c.watch.length?`<h4 style="margin:16px 0 4px">What to check</h4>${ul(c.watch)}`:''}
+     ${c.ours&&c.ours.length?`<div class="note" style="margin-top:16px"><h4 style="margin:0 0 4px">How we handle it</h4>${ul(c.ours)}</div>`:''}</div>
     <div>${braViz(c)}</div></div>
     <div style="display:flex;justify-content:space-between;margin-top:18px;gap:8px"><button type="button" class="btn ghost small" data-bstep="-1"${BR.i===0?' disabled':''}>Back</button><span class="fine" style="margin:0;align-self:center">${BR.i+1} of ${BCL.length}</span><button type="button" class="btn small" data-bstep="1"${BR.i===BCL.length-1?' disabled':''}>Next</button></div></div>`;
 }
 function buildBra(){
   const ck=ckLoad(); let n=300;
   const qs=[
-   ["Show me the commission clause in dollars on a home like the ones we are looking at.","Our rate is 2.5% of the purchase price. The dollar amount for your price is in \u201cOur terms\u201d at the top of this part."],
-   ["What happens if the seller's side offers less than the amount in this agreement?","We accept what the seller's side offers. You do not pay us the difference."],
+   ["Show me the commission clause in dollars on a home like the ones we are looking at.","Our rate is 2.5% of the purchase price, plus HST. The dollar amount for your price is in \u201cOur terms\u201d at the top of this part."],
+   ["What happens if the seller's side offers less than the amount in this agreement?","We accept what the seller's side offers. You do not pay us the difference, and we write that into the schedule of your agreement."],
    ["How many days is the holdover, and which homes does it apply to?","180 days. It applies to homes you were introduced to while the agreement was in effect."],
    ["How can I end this agreement early, and what does it cost?","Tell us if it is not working. We look at every request case by case, and any early release is confirmed in writing by the brokerage."],
    ["Do you or the brokerage receive any referral fees, and will you tell me when you do?","No. We do not take referral fees from the mortgage brokers, lawyers, inspectors or builders we recommend."],
@@ -1567,8 +1574,8 @@ function buildBra(){
     <h3 style="font-size:22px;margin:0 0 6px">What The Thapar Team asks you to sign</h3>
     <p class="hint" style="margin:0;max-width:70ch">These are our standard terms, stated up front. The form you sign should show the same numbers. If it does not, stop and ask.</p>
     <div class="pg">
-      <article class="pc"><div class="pt"><h4>Commission</h4></div><p class="pv">2.5% of the purchase price</p><p><span id="termEx"></span> In most sales this is paid out of what the seller's side offers, not by you directly.</p></article>
-      <article class="pc"><div class="pt"><h4>If the seller offers less</h4></div><p class="pv">We accept what is offered</p><p>If the seller's side offers less than 2.5%, or nothing, you do not pay us the difference.</p></article>
+      <article class="pc"><div class="pt"><h4>Commission</h4></div><p class="pv">2.5% of the purchase price, plus HST</p><p><span id="termEx"></span> In most sales this is paid out of what the seller's side offers, not by you directly.</p></article>
+      <article class="pc"><div class="pt"><h4>If the seller offers less</h4></div><p class="pv">We accept what is offered</p><p>If the seller's side offers less than 2.5%, or nothing, you do not pay us the difference. We write this into the schedule of your agreement.</p></article>
       <article class="pc"><div class="pt"><h4>Term</h4></div><p class="pv">6 months</p><p>The agreement runs for six months from the day you sign. The expiry date is written on the form.</p></article>
       <article class="pc"><div class="pt"><h4>Holdover</h4></div><p class="pv">180 days</p><p>If you buy a home you were introduced to during the term within 180 days after it ends, the commission still applies. Homes you find afterwards are not covered.</p></article>
       <article class="pc"><div class="pt"><h4>Ending early</h4></div><p class="pv">Talk to us first</p><p>If it is not working, tell us. We look at every request case by case, and any early release is confirmed in writing by the brokerage.</p></article>
@@ -1576,18 +1583,18 @@ function buildBra(){
       <article class="pc"><div class="pt"><h4>Who looks after you</h4></div><p class="pv">Your agent, backed by the team</p><p>If your agent is unavailable, another agent on the team steps in. You get a reply the same day.</p></article>
     </div>
   </div>
-  <div class="note warn" style="margin:0 0 20px;max-width:78ch"><strong>Use your current form.</strong> This walkthrough follows the clause order of OREA Form 300 as it was revised in 2020, which refers to the old Real Estate and Business Brokers Act. Ontario's new Trust in Real Estate Services Act took effect on December 1, 2023, and the form has been revised since, so clause numbers, pages and some wording will differ. Check each point against the form you will actually sign. The explanations are written in our own words and are not legal advice.</div>
-   <div class="card" style="margin-bottom:16px"><h3 style="font-size:18px;margin:0 0 4px">Add photos of your copy</h3><p class="hint" style="margin:0 0 8px">The form belongs to the Ontario Real Estate Association and is licensed to its members, so it is not built into this page. Choose photos or screenshots of your copy, one per page, in order. They stay in this browser tab only and are not uploaded or saved.</p>
-    <input type="file" id="braFile" accept="image/*" multiple aria-label="Photos of the form pages"><div id="braThumbs" class="fine" style="margin-top:8px"></div></div>`;
+  <details style="margin:0 0 16px"><summary class="fine" style="cursor:pointer;margin:0">Agent: show the real form pages beside each clause</summary>
+  <div class="card" style="margin-top:8px"><p class="hint" style="margin:0 0 8px">The form belongs to the Ontario Real Estate Association and is licensed to its members, so it is not built into this page. Choose photos or screenshots of the form, one per page, in order. They stay in this browser tab only and are not uploaded or saved.</p>
+    <input type="file" id="braFile" accept="image/*" multiple aria-label="Photos of the form pages"><div id="braThumbs" class="fine" style="margin-top:8px"></div></div></details>`;
   $('#braEnd').innerHTML=`<div class="card panel"><h3 style="font-size:20px;margin:0 0 4px">Questions to ask before signing, and our answers</h3><p class="hint" style="margin:0 0 12px">Ask any agent these. Here is how we answer them.</p><ul class="ck">${qs.map(([i,a])=>{n++;const id='ck'+n;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-ck="${id}" ${ck[id]?'checked':''}><span><strong style="font-weight:600">${i}</strong><br><span style="color:var(--ink-2)">${a}</span></span></label></li>`}).join('')}</ul></div>
-   <p class="fine">Follows the clause order of OREA Form 300 (revised 2020). For the current rules, see summaries such as ${lk('https://arthurzhao.realtor/2026/04/05/article-147-buyer-representation-agreement-en/','this broker explainer')} and ${lk('https://www.getwhatyouwant.ca/real-estate-paperwork-explained-ontario-buyers','this buyer guide')}, then confirm with your brokerage and, if you want, a lawyer.</p>`;
+   <p class="fine">This walkthrough follows OREA Form 300 (revised 2020), the form we sign with buyers. The explanations are in our own words and are not legal advice. Read the form itself before you sign.</p>`;
   updateTerms();
   renderBra();
 }
 function updateTerms(){
   const el=$('#termEx'); if(!el) return;
   const p=(typeof M!=='undefined'&&M&&M.price>0)?M.price:800000;
-  el.textContent=`On a ${fm(p)} home, that is ${fm(p*0.025)}.`;
+  el.textContent=`On a ${fm(p)} home, that is ${fm(p*0.025)} plus HST.`;
 }
 function braThumbs(){
   $('#braThumbs').innerHTML=BR.imgs.length?BR.imgs.map((m,i)=>`Photo ${i+1}: ${m.name.replace(/</g,'')} <button type="button" class="btn ghost small" data-brm="${i}" aria-label="Remove photo ${i+1}">Remove</button>`).join('<br>'):'';
