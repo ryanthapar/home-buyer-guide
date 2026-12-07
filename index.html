@@ -1897,15 +1897,47 @@ function drawChart(R){
 }
 let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(lastR)drawChart(lastR)},120)});
 
+function agentLoad(){try{return JSON.parse(localStorage.getItem('hbg-agent')||'{}')}catch(e){return {}}}
+function agentSave(o){try{localStorage.setItem('hbg-agent',JSON.stringify(o))}catch(e){}}
+let agentEdit=false;
+function agentHTML(){
+  const a=agentLoad(), has=a.name||a.phone||a.email;
+  const inp=(id,lab,val,type,ac)=>`<label style="display:grid;gap:4px;font-size:14px;font-weight:600">${lab}<input type="${type}" id="${id}" value="${esc(val||'')}" autocomplete="${ac}" style="font:inherit;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px"></label>`;
+  if(!has||agentEdit) return `<div class="pc" id="agentBox"><div class="pt"><h4>Your agent</h4></div>
+    <p class="fine" style="margin:0">Agent: enter your details once. They are saved in this browser only and shown here at every presentation.</p>
+    ${inp('agName','Name',a.name,'text','name')}${inp('agPhone','Phone',a.phone,'tel','tel')}${inp('agEmail','Email',a.email,'email','email')}
+    <div><button type="button" class="btn small" id="agSave">Save</button></div></div>`;
+  const tel=(a.phone||'').replace(/[^0-9+]/g,'');
+  return `<div class="pc" id="agentBox"><div class="pt"><h4>Your agent</h4><button type="button" class="btn ghost small" id="agEdit">Edit</button></div>
+    ${a.name?`<p style="font:700 22px/1.2 var(--display);margin:0">${esc(a.name)}</p>`:''}
+    <p class="pv">The Thapar Team</p>
+    ${a.phone?`<p style="margin:0"><a href="tel:${esc(tel)}">${esc(a.phone)}</a></p>`:''}
+    ${a.email?`<p style="margin:0;overflow-wrap:anywhere"><a href="mailto:${esc(a.email)}">${esc(a.email)}</a></p>`:''}</div>`;
+}
 function footHTML(){
-  return `<h3 style="font-size:22px;margin-bottom:10px">What this does not include</h3>
-  <ul class="list"><li>Whether you qualify. Lenders test your income at a higher rate than the one shown, so a mortgage pre-approval sets the real budget.</li>
+  const rows=answers();
+  const recap=rows.length?`<div class="pc"><div class="pt"><h4>Where you stand</h4></div>
+    <dl style="margin:0;display:grid;gap:8px">${rows.map(r=>`<div><dt style="font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)">${esc(r[0])}</dt><dd style="margin:0;font-size:15.5px">${esc(r[1])}</dd></div>`).join('')}</dl></div>`:'';
+  return `<p class="eyebrow" style="margin:0 0 4px">Next step</p>
+  <h3 style="font-size:clamp(24px,3vw,30px);margin:0 0 8px">Ready? Let's sign today and start looking.</h3>
+  <p style="max-width:70ch;margin:0">You have seen the process, the numbers and our terms. The next step is to sign your buyer representation agreement with The Thapar Team, so we can start working for you today.</p>
+  <div class="pg">
+    <article class="pc"><div class="pt"><h4>What happens today</h4></div>
+      <ol class="list" style="margin:0;padding-left:20px"><li>We sign the agreement on the terms shown in part 11.</li><li>We set up your search from the answers you gave.</li><li>We book your first showings.</li></ol>
+      <div style="margin-top:auto;padding-top:8px"><button type="button" class="btn" data-skip="s9">Review our terms and sign</button></div></article>
+    <article class="pc"><div class="pt"><h4>What we commit to</h4></div>
+      <ul class="list" style="margin:0"><li>A reply the same day.</li><li>Another agent on the team steps in if yours is unavailable.</li><li>Showings booked within 24 to 48 hours of you asking.</li><li>New listings that match your search, sent as soon as they come on the market.</li><li>Comparable sales reviewed with you before every offer.</li><li>With you to closing day: lender, lawyer, inspection and final walkthrough.</li></ul></article>
+    ${recap}
+    ${agentHTML()}
+  </div>
+  <div class="share"><button type="button" class="btn ghost small" id="copy">Copy my answers</button><span id="copied" role="status"></span></div>
+  <p class="fine">Copy your answers into an email or message to us so we can pick up from here.</p>
+  <textarea id="fallback" readonly hidden aria-label="Your answers, ready to copy"></textarea>
+  <details class="fine" style="margin-top:18px"><summary style="cursor:pointer">What this guide does not include</summary>
+  <ul class="list" style="font-size:13px"><li>Whether you qualify. Lenders test your income at a higher rate than the one shown, so a mortgage pre-approval sets the real budget.</li>
   <li>Income tax. Rent-versus-buy assumes the renter's investments are in a tax-sheltered account, and the sale of your own home is tax-free. Investment properties owe tax on rent and on gains.</li>
   <li>Rate changes at renewal, special assessments on condos, moving costs and renovations.</li>
-  <li>Land transfer tax is estimated with the standard Ontario and Toronto brackets. Your lawyer confirms the exact amount.</li></ul>
-  <div class="share"><button type="button" class="btn small" id="copy">Copy my answers</button><span id="copied" role="status"></span></div>
-  <p class="fine">Copy them into an email or message to your agent so the conversation starts from here.</p>
-  <textarea id="fallback" readonly hidden aria-label="Your answers, ready to copy"></textarea>`;
+  <li>Land transfer tax is estimated with the standard Ontario and Toronto brackets. Your lawyer confirms the exact amount.</li></ul></details>`;
 }
 function summaryText(){
   const lines=['Home buyer guide answers'].concat(answers().map(r=>r[0]+': '+r[1]));
@@ -1913,6 +1945,8 @@ function summaryText(){
   return lines.join('\n');
 }
 $('#foot').addEventListener('click',e=>{
+  if(e.target.id==='agSave'){agentSave({name:$('#agName').value.trim(),phone:$('#agPhone').value.trim(),email:$('#agEmail').value.trim()});agentEdit=false;$('#agentBox').outerHTML=agentHTML();return}
+  if(e.target.id==='agEdit'){agentEdit=true;$('#agentBox').outerHTML=agentHTML();return}
   if(e.target.id!=='copy') return;
   const txt=summaryText(), ok=$('#copied'), fb=$('#fallback');
   const manual=()=>{fb.hidden=false;fb.value=txt;fb.focus();fb.select();ok.textContent='Select and copy the text below.'};
