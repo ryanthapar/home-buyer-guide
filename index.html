@@ -504,30 +504,30 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 (function(){
 'use strict';
 
-/* ---------- Data: TRREB Market Watch, September 2026 ---------- */
+/* ---------- Data: TRREB Market Watch, November 2026 ---------- */
 const AREAS=[
  {region:'City of Toronto',items:[
-  {id:'tw',label:'Toronto West',sales:532,avg:985920,med:830000,ldom:33,condo:640248,tor:true},
-  {id:'tc',label:'Toronto Central',sales:924,avg:1102955,med:721000,ldom:34,condo:640248,tor:true},
-  {id:'te',label:'Toronto East',sales:481,avg:956004,med:880000,ldom:29,condo:640248,tor:true}]},
+  {id:'tw',label:'Toronto West',sales:431,avg:987421,med:840000,ldom:31,condo:650092,tor:true},
+  {id:'tc',label:'Toronto Central',sales:860,avg:1081602,med:761750,ldom:36,condo:650092,tor:true},
+  {id:'te',label:'Toronto East',sales:461,avg:915465,med:860000,ldom:30,condo:650092,tor:true}]},
  {region:'Peel',items:[
-  {id:'mi',label:'Mississauga',sales:468,avg:929600,med:868000,ldom:36,condo:482848},
-  {id:'br',label:'Brampton',sales:404,avg:854322,med:816750,ldom:32,condo:482848},
-  {id:'ca',label:'Caledon',sales:64,avg:1070154,med:962495,ldom:41,condo:482848}]},
+  {id:'mi',label:'Mississauga',sales:408,avg:932521,med:855000,ldom:37,condo:506650},
+  {id:'br',label:'Brampton',sales:325,avg:856789,med:811000,ldom:34,condo:506650},
+  {id:'ca',label:'Caledon',sales:58,avg:1125126,med:1050000,ldom:44,condo:506650}]},
  {region:'Halton',items:[
-  {id:'oa',label:'Oakville',sales:162,avg:1365169,med:1211500,ldom:32,condo:638586},
-  {id:'bu',label:'Burlington',sales:177,avg:1033458,med:880000,ldom:34,condo:638586},
-  {id:'mt',label:'Milton',sales:118,avg:1018973,med:917500,ldom:35,condo:638586}]},
+  {id:'oa',label:'Oakville',sales:161,avg:1363757,med:1216500,ldom:36,condo:567590},
+  {id:'bu',label:'Burlington',sales:161,avg:1002703,med:855000,ldom:35,condo:567590},
+  {id:'mt',label:'Milton',sales:100,avg:890300,med:827500,ldom:36,condo:567590}]},
  {region:'York',items:[
-  {id:'va',label:'Vaughan',sales:213,avg:1163441,med:1080000,ldom:42,condo:564236},
-  {id:'mk',label:'Markham',sales:245,avg:1125353,med:1051000,ldom:34,condo:564236},
-  {id:'rh',label:'Richmond Hill',sales:172,avg:1189203,med:1079000,ldom:36,condo:564236}]},
+  {id:'va',label:'Vaughan',sales:198,avg:1124903,med:1100000,ldom:33,condo:571446},
+  {id:'mk',label:'Markham',sales:194,avg:1056651,med:992000,ldom:34,condo:571446},
+  {id:'rh',label:'Richmond Hill',sales:128,avg:1232336,med:1147500,ldom:34,condo:571446}]},
  {region:'Durham',items:[
-  {id:'du',label:'Durham Region',sales:552,avg:828141,med:770000,ldom:30,condo:440829}]}
+  {id:'du',label:'Durham Region',sales:540,avg:782956,med:736250,ldom:32,condo:482847}]}
 ];
 const ALL=[].concat.apply([],AREAS.map(r=>r.items));
-const GTA={label:'All TRREB areas',sales:5040,avg:1006409,med:860000,ldom:34,condo:605257};
-const SRC_TRREB='https://trreb.ca/hlfiles/pdf/mw_september_2026_564895214753249.pdf';
+const GTA={label:'All TRREB areas',sales:4471,avg:991853,med:845000,ldom:35,condo:612726};
+const SRC_TRREB='https://trreb.ca/markets/market-watch/';
 const SRC_RATE='https://www.ratehub.ca/interest-rate-forecast';
 
 //#MODEL-START
@@ -688,7 +688,7 @@ function stepHTML(s){
     <p class="hint">Ontario and Toronto use a stricter, lifetime test for their land transfer tax refunds. Your spouse must also not have owned a home while married to you.</p>
     <div class="chips">${chip('own','yes','Yes, at some point',S.everOwned==='yes')}${chip('own','no','No, never',S.everOwned==='no')}</div>`:''}`;
   if(s===1) return `<h2 id="qh" tabindex="-1">Is this for personal use or investment?</h2>
-    <p class="hint">Investment properties follow different mortgage rules and are judged on cash flow, so part three changes with this answer.</p>
+    <p class="hint">Investment properties follow different mortgage rules and are judged on cash flow, so part four changes with this answer.</p>
     <div class="chips">${chip('purpose','personal','Personal use, I will live in it',S.purpose==='personal')}${chip('purpose','investment','Investment, I will rent it out',S.purpose==='investment')}</div>`;
   if(s===2){
     const gift=S.gift==='yes'?`<div class="field" style="max-width:360px"><label for="giftAmt">How much of it is a gift?</label>
@@ -706,7 +706,7 @@ function stepHTML(s){
     const yes=S.preapp==='yes'?`<div class="field" style="max-width:360px"><label for="preAmt">Mortgage amount you were approved for</label>
       <div class="pre"><span>$</span><input id="preAmt" type="text" inputmode="numeric" value="${S.preAmt?S.preAmt.toLocaleString('en-CA'):''}" placeholder="650,000"></div></div>
       <div class="field" style="max-width:360px"><label for="preRate">Approved interest rate <span class="sub">optional, %</span></label>
-      <input id="preRate" type="text" inputmode="decimal" value="${S.preRate||''}" placeholder="4.34"></div>
+      <input id="preRate" type="text" inputmode="decimal" value="${S.preRate||''}" placeholder="4.44"></div>
       <p class="fine">We use this amount as your ceiling, and the rate in the calculator in part 4. Pre-approvals are usually held for 90 to 120 days, so check yours is still active.</p>`:'';
     const no=S.preapp==='no'?`<p class="hint" style="margin-top:14px">No problem. Answer these and we will give you a rough estimate. It is not a pre-approval, only a lender can give you one.</p>
       <div class="field" style="max-width:360px"><label for="incAmt">Household income before tax <span class="sub">per year, all buyers combined</span></label>
@@ -746,7 +746,7 @@ function stepHTML(s){
 
 function estNow(){
   if(S.preapp!=='no'||!(S.inc>0)) return null;
-  return preEst(S.inc,S.debt||0,S.down||0,S.fthb,S.purpose==='investment',4.34);
+  return preEst(S.inc,S.debt||0,S.down||0,S.fthb,S.purpose==='investment',4.44);
 }
 function creditNote(){
   const c=S.credit;
@@ -771,7 +771,7 @@ function statsHTML(){
   const row=(a,cls)=>`<tr class="${cls||''}"><td>${a.label}</td><td>${fm(a.avg)}</td><td>${fm(a.med)}</td><td>${fm(a.condo)}</td><td>${a.sales.toLocaleString('en-CA')}</td><td>${a.ldom}</td></tr>`;
   return `<div class="tw"><table><thead><tr><th>Area</th><th>Average price</th><th>Median price</th><th>Condo apt avg*</th><th>Sales</th><th>Days to sell</th></tr></thead>
     <tbody>${sel.map(a=>row(a)).join('')}${row(GTA,'base')}</tbody></table></div>
-    <p class="fine">${sel.length?'':'Choose an area to add its row. '}September 2026, all home types, from the <a href="${SRC_TRREB}" target="_blank" rel="noopener">TRREB Market Watch</a>. *Condo apartment average is for the whole region (Toronto, Peel, Halton, York or Durham). Days to sell is average days on market for sold listings.</p>`;
+    <p class="fine">${sel.length?'':'Choose an area to add its row. '}November 2026, all home types, from the <a href="${SRC_TRREB}" target="_blank" rel="noopener">TRREB Market Watch</a>. *Condo apartment average is for the whole region (Toronto, Peel, Halton, York or Durham). Days to sell is average days on market for sold listings.</p>`;
 }
 
 function renderApp(focus){
@@ -942,7 +942,7 @@ function initM(){
   const dc=defaultsFor('condo',view), dh=defaultsFor('house',view);
   const type=(areaPrice('house')<=dh.cap)?'house':'condo';
   const d=type==='condo'?dc:dh;
-  M={view:view,type:type,down:dn,loc:S.areas.some(id=>ALL.find(a=>a.id===id).tor),price:d.price,rent:d.rent,rate:(S.preapp==='yes'&&S.preRate)?S.preRate:4.34,amort:S.fthb==='yes'?30:25,
+  M={view:view,type:type,down:dn,loc:S.areas.some(id=>ALL.find(a=>a.id===id).tor),price:d.price,rent:d.rent,rate:(S.preapp==='yes'&&S.preRate)?S.preRate:4.44,amort:S.fthb==='yes'?30:25,
      years:10,appr:3,invr:5,rg:3,fee:575,taxr:0.8};
 }
 
@@ -971,15 +971,15 @@ function readsHTML(){
 function marketHTML(){
   return `<h3 style="font-size:22px">Is now a good time? The market read</h3>
   <dl class="mk">
-    <div><dt>Average price</dt><dd>$1,006,409 <small>down 5.1% from last year</small></dd></div>
-    <div><dt>Sales</dt><dd>5,040 <small>down 9.0%</small></dd></div>
-    <div><dt>New listings</dt><dd>16,500 <small>down 14.4%</small></dd></div>
-    <div><dt>Sales to new listings</dt><dd>37.8%</dd></div>
-    <div><dt>Months of inventory</dt><dd>4.6</dd></div>
-    <div><dt>Sold vs list price</dt><dd>98%</dd></div>
+    <div><dt>Average price</dt><dd>$991,853 <small>down 4.6% from last year</small></dd></div>
+    <div><dt>Sales</dt><dd>4,471 <small>down 9.9%</small></dd></div>
+    <div><dt>New listings</dt><dd>10,207 <small>down 8.4%</small></dd></div>
+    <div><dt>Sales to new listings</dt><dd>37.8% <small>12-month average</small></dd></div>
+    <div><dt>Months of inventory</dt><dd>4.6 <small>12-month average</small></dd></div>
+    <div><dt>Sold vs list price</dt><dd>97%</dd></div>
   </dl>
-  <p style="margin-top:16px;max-width:70ch">Prices are below last year and homes sell about 2% under asking on average. A sales-to-new-listings ratio under 40% is generally read as a buyer's market, so buyers have more room to negotiate than they did in the tight years. Prices can still move either way from here.</p>
-  <p class="fine">All TRREB areas, September 2026. Source: <a href="${SRC_TRREB}" target="_blank" rel="noopener">TRREB Market Watch</a>.</p>`;
+  <p style="margin-top:16px;max-width:70ch">Prices are below last year and homes sell about 3% under asking on average. A sales-to-new-listings ratio under 40% is generally read as a buyer's market, so buyers have more room to negotiate than they did in the tight years. Prices can still move either way from here.</p>
+  <p class="fine">All TRREB areas, November 2026. Source: <a href="${SRC_TRREB}" target="_blank" rel="noopener">TRREB Market Watch</a>.</p>`;
 }
 
 /* ---------- Part 2: the home buying process ---------- */
@@ -1153,8 +1153,8 @@ function incentivesHTML(){
     {title:"CMHC Eco Improvement",value:"25% back on your insurance premium",
      lede:"For existing homes where you spend at least $20,000 on energy improvements after you buy.",
      bullets:["Qualifying work covers the building envelope, heating and cooling equipment such as heat pumps, and renewable energy.","You need paid invoices and an EnerGuide renovation report confirming the work was done."]},
-    {title:"Home Renovation Savings Program",value:"Ontario, through November 30, 2026",
-     lede:"Rebates from Enbridge Gas and Save on Energy for upgrades after you move in. It closes soon, so check whether it is still open.",
+    {title:"Home Renovation Savings Program",value:"Ontario, was set to end November 30, 2026",
+     lede:"Rebates from Enbridge Gas and Save on Energy for upgrades after you move in. The program was scheduled to end on November 30, 2026. Check Save on Energy to see whether it has been extended before you count on it.",
      bullets:["Cold-climate heat pumps: $1,250 per ton up to $7,500 if you heat with something other than gas, and $500 per ton up to $2,000 if you heat with gas.","Ground-source heat pumps: $2,000 per ton up to $12,000 for non-gas heating, and a flat $3,000 for gas heating.","Insulation bundle: up to $7,700 (exterior walls $3,600, foundation $2,300, attic $1,500), plus $600 toward the energy assessment and a $500 bonus for three or more measures. It needs assessments before and after by a certified EnerGuide advisor.","Attic insulation on its own: up to $1,250 when you go from R-12 or lower to R-50 or higher. It needs pre-approval and a participating contractor, but no energy assessment."]}
   ];
   const noMuni=S.areas.length?`<div class="note warn"><strong>None of your selected areas are covered.</strong> These five programs are the ones listed. Nothing for Toronto, Peel, York, Halton or Durham is listed.</div>`:'';
@@ -1426,7 +1426,7 @@ function buildOffer(){
   const walk=`<article class="pc"><div class="pt"><h4>When to walk away</h4></div><p class="pv">Decide before the bidding starts</p><p>The pressure to win is strongest when you are in the room. Set the number ahead of time.</p><details><summary>The details</summary>${ul(['Set a ceiling from your budget, not from the asking price. Use the worksheet below and your pre-approval.','Walk away if you would need to waive the inspection and you cannot afford a surprise repair.','Walk away if the price is above what the lender is likely to appraise it for and you cannot cover the gap in cash.','Walk away if a condo\'s status certificate shows a big special assessment, a lawsuit or a thin reserve fund.','There will be another home. A deal you cannot afford is far harder to undo than a deal you lost.'])}</details></article>`;
   const close=`<article class="pc"><div class="pt"><h4>Closing date flexibility</h4></div><p class="pv">Often worth more than a small price bump</p><p>Resale closings are usually 30 to 90 days out. The date you pick is a bargaining chip.</p><details><summary>The details</summary>${ul(['A seller who has to buy somewhere else may care a lot about timing. A date that fits them can win against a higher price.','A shorter date helps if the seller wants out fast, but it gives you less time to finish your mortgage, inspection and move.','A longer date gives you time to sell or save, but check that your mortgage rate hold lasts until closing.','A seller who needs more time after closing can sometimes stay on as a short rent-back. Get it in writing, with a deposit.','If your move-out and move-in days do not line up, ask your lawyer about the cost of short-term housing or storage before you commit.'])}</details></article>`;
   const sellNote=S.sell==='yes'?'<div class="note warn" style="margin:0 0 20px;max-width:78ch"><strong>You need to sell first.</strong> That changes how you buy. Many sellers dislike an offer conditional on your sale, so it usually loses to a clean offer. Your options: sell first and rent or stay somewhere briefly, line up the closing dates so one funds the other, or ask your lender about bridge financing. Ask your agent and lawyer how to sequence the two deals.</div>':'';
-  $('#offerCards').innerHTML=sellNote+`<div class="note" style="margin:0 0 20px;max-width:78ch"><strong>This part is about buying a resale home.</strong> A new build has its own steps in part 8. Market numbers: GTA sales to new listings were 37.8% and there were 4.6 months of inventory in September 2026 (TRREB), which usually gives buyers more room than a tight market. Local conditions differ a lot, so ask your agent how many offers similar homes are getting.</div>
+  $('#offerCards').innerHTML=sellNote+`<div class="note" style="margin:0 0 20px;max-width:78ch"><strong>This part is about buying a resale home.</strong> A new build has its own steps in part 8. Market numbers: GTA sales to new listings averaged 37.8% and there were 4.6 months of inventory over the 12 months to November 2026 (TRREB), which usually gives buyers more room than a tight market. Local conditions differ a lot, so ask your agent how many offers similar homes are getting.</div>
     <div class="card panel"><h3 style="font-size:20px;margin-bottom:8px">Conditions and deadlines</h3><p class="hint" style="margin-bottom:0">A condition is a way out that lasts until a deadline. You must act in writing before it. If you stay silent, the condition lapses and you are bound.</p>${cond}<p class="fine">Typical lengths vary with the market and the home, so ask your agent. Never leave a condition to the last hour, because a missed deadline can mean losing both the exit and your deposit.</p></div>
     <div class="pg" style="margin-top:16px">${dep}${bid}${walk}${close}</div>
     <form id="walkIn" class="card" autocomplete="off" style="margin-top:16px"><h3 style="font-size:20px;margin-bottom:2px">Your walk-away number</h3><p class="hint" style="margin-bottom:0">Same cash down at both prices, and the rate and amortization from part 4.</p><div class="three">
@@ -1812,7 +1812,7 @@ function buildInputs(){
      <div class="field"><label for="rate">Mortgage rate %</label><input id="rate" type="number" min="1" max="12" step="0.01" value="${M.rate}"></div>
      <div class="field"><label for="amort">Amortization</label><select id="amort"><option value="25" ${M.amort===25?'selected':''}>25 years</option><option value="30" ${M.amort===30?'selected':''}>30 years</option></select></div>
    </div>
-   <p class="fine" style="margin-top:6px">4.34% is the lowest advertised 5-year fixed in June 2026 per <a href="${SRC_RATE}" target="_blank" rel="noopener">Ratehub</a>. Use your pre-approval rate.</p>
+   <p class="fine" style="margin-top:6px">4.44% is the lowest advertised insured 5-year fixed as of November 2, 2026 per <a href="${SRC_RATE}" target="_blank" rel="noopener">Ratehub</a>. Use your pre-approval rate.</p>
    <div class="two">
      <div class="field"><label for="taxr">Property tax % of value</label><input id="taxr" type="number" min="0.2" max="2" step="0.05" value="${M.taxr}"></div>
      <div class="field" id="feeF" ${M.type==='condo'?'':'hidden'}><label for="fee">Condo fees <span class="sub">per month</span></label><input id="fee" type="number" min="0" step="25" value="${M.fee}"></div>
