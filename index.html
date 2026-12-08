@@ -7,7 +7,7 @@
 <meta name="description" content="A step-by-step home buyer guide for Ontario, with calculators, a neighbourhood map and school boundary viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout concept: one calm column. A question card on the left with a running answer ledger on the right,
@@ -19,7 +19,7 @@
   --chart-a:#0B6B66; --chart-b:#B2601A;
   --display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
   --text:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'Spline Sans Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -146,7 +146,8 @@ tr.base td{color:var(--ink-2);background:var(--surface-2)}
 .pc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .pt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .pt h4{font:700 18px/1.2 var(--display);margin:0;letter-spacing:-.01em}
-.pv{font:600 14.5px/1.4 var(--mono);color:var(--accent);margin:0}
+.pv{font:600 16px/1.4 var(--mono);color:var(--accent);margin:0}
+td,th,output,.pv,.pre span,.chart text,.ledger dd,.mk dd,.stats .big{font-variant-numeric:tabular-nums}
 .pc>p:not(.pv){font-size:15.5px}
 .pc details{margin-top:auto;padding-top:4px}
 .tag{font:600 11.5px var(--text);padding:4px 9px;border-radius:999px;white-space:nowrap;flex:none}
