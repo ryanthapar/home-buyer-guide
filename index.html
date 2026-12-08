@@ -1208,9 +1208,14 @@ function incentivesHTML(){
     <tr><td>Quebec</td><td>Municipal transfer duty credit</td><td>Refundable, up to $5,875</td><td style="white-space:normal;min-width:240px;text-align:left">Tapers above $750,000 and is nil at $1,000,000.</td></tr>
     <tr><td>Saskatchewan</td><td>First-time buyer credit</td><td>Up to $1,575</td><td style="white-space:normal;min-width:240px;text-align:left">Non-refundable credit worth 10.5% on up to $15,000.</td></tr></tbody></table></div></details>`;
   const closed=`<ul class="closed">
-    <li><b>Closed</b><span>CMHC First-Time Home Buyer Incentive. It gave a 5% or 10% shared-equity loan in exchange for a share of your home's price growth. It stopped taking applications on March 21, 2024, with final approvals on March 31, 2024.</span></li>
-    <li><b>Cancelled</b><span>Canada Greener Homes Grant. Closed to new applicants in February 2024.</span></li>
-    <li><b>Cancelled</b><span>Canada Secondary Suite Loan Program. Ended in Budget 2025.</span></li></ul>`;
+    <li><b>Closed</b><span><strong>First-Time Home Buyer Incentive.</strong> Ottawa put 5% or 10% of the purchase price toward your down payment as a shared-equity loan. Applications closed on March 21, 2024.</span></li>
+    <li><b>Closed</b><span><strong>Canada Greener Homes Grant.</strong> Up to $5,000 toward energy retrofits after you bought. It closed to new applicants in February 2024.</span></li>
+    <li><b>Closed</b><span><strong>Canada Greener Homes Loan.</strong> An interest-free federal loan for energy retrofits. The last day to apply was October 1, 2025.</span></li>
+    <li><b>Gone</b><span><strong>Mortgage rates under 4%.</strong> The lowest advertised insured 5-year fixed rate was 3.94% in July 2026 and 4.44% in early November 2026 (Ratehub). On a $600,000 mortgage over 25 years, that is about $160 more a month.</span></li>
+    <li><b>Check</b><span><strong>Ontario Home Renovation Savings Program.</strong> Rebates for heat pumps, insulation and windows. It was scheduled to end on November 30, 2026. Check Save on Energy to see whether it was extended.</span></li></ul>
+    <div class="note" style="max-width:78ch"><strong>Still open, with a deadline.</strong> Ontario's expanded HST relief on new homes, worth up to $130,000 together with the federal rebate, needs a builder agreement signed by March 31, 2027.</div>
+    <p style="max-width:78ch;margin-top:12px">Waiting has not been all loss. The average GTA price is 4.6% lower than a year ago, and prices and rates move both ways. Programs are different: they open and close on fixed dates, and once one closes it is gone whatever the market does.</p>
+    <p class="fine">One you did not miss: the Canada Secondary Suite Loan Program was announced in 2024, never opened for applications, and was cancelled in Budget 2025. Old articles still mention it.</p>`;
   return `<div class="note" style="margin:0 0 32px;max-width:78ch"><strong>The short version.</strong> One buyer can pull up to $100,000 of tax-sheltered savings into a down payment ($40,000 from the FHSA plus $60,000 through the HBP), and a couple up to $200,000. The FHSA fills at $8,000 a year, so an account opened when it launched in 2023 holds at most $32,000 of contributions in 2026. Open the FHSA first and fill it before using the RRSP, since the FHSA has no repayment. On a new build, federal and Ontario programs together can return up to $130,000 of HST in total, not $130,000 plus $50,000. The federal GST rebate for first-time buyers makes up as much as $50,000 of that. Ontario and Toronto refund up to $8,475 of land transfer tax.</div>
     ${igrp('Build your down payment','Two federal accounts that can be used on the same purchase.',`<div class="pg">${savings.map(prog).join('')}</div>`)}
     ${igrp('Tax back at closing and tax time','Refunds and credits that lower what buying costs.',`<div class="pg">${tax.map(prog).join('')}</div>${provs}`)}
@@ -1220,7 +1225,7 @@ function incentivesHTML(){
     ${igrp('Who counts as a first-time buyer','Four programs, four different tests.',defs)}
     ${igrp('Two worked examples','How the programs add up in practice.',`<div class="pg">${ex1}${ex2}</div>`)}
     ${igrp('Your checklist','Tick things off as you go. Your ticks stay in this browser.',checklist)}
-    ${igrp('Programs that no longer exist','Old articles still mention these, so skip them.',closed)}
+    ${igrp('What you\'ve missed','Programs and conditions that have ended. Buyers who waited no longer have these.',closed)}
     <p class="fine">Sources: two 2025 to 2026 incentive briefings, plus public summaries of Ontario's 2026 HST rebate from ${lk('https://www.airdberlis.com/insights/publications/publication/2026-ontario-budget--enhanced-hst-relief-on-new-homes','Aird Berlis')}, ${lk('https://www.pwc.com/ca/en/services/tax/publications/tax-insights/enhanced-hst-relief-sale-new-homes-ontario-2026.html','PwC')}, ${lk('https://www.canadianmortgagetrends.com/2026/06/ontarios-new-home-hst-relief-awaits-final-rules-as-builders-explore-workarounds/','Canadian Mortgage Trends')} and ${lk('https://buildersontario.com/ontario-new-home-hst/','Builders Ontario')}. Programs and limits change, so confirm each one with your lender or lawyer before you rely on it.</p>`;
 }
 
