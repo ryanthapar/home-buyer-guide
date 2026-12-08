@@ -423,7 +423,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
       </div>
       <button type="button" class="btn ghost small" data-skip="s9">Skip to part 12</button>
     </header>
-    <!-- Owner: pending items for this part: buyer testimonials (add inside .team-bios after the bio), a photo of Monica, and bios for other team members. -->
+    <!-- Owner: pending items for this part: a photo of Monica and bios for other team members. Reviews are in the REVIEWS list in the script. -->
     <ul class="stats" aria-label="Our track record">
       <li><span class="big" id="stVol">$883M</span><span class="lbl">in sales volume since 2011</span></li>
       <li><span class="big" id="stHomes">1,060</span><span class="lbl">homes sold and bought since 2011</span></li>
@@ -452,6 +452,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
         <p style="max-width:75ch;margin:0 0 10px">Monica has worked in real estate for 22 years and leads The Thapar Team. Over her career she has helped buyers and sellers with more than 1,700 homes and over $1 billion in sales (career totals as of June 2026). She is a RE/MAX Hall of Fame award winner, and in 2022 Premier Doug Ford chose her to sell his Etobicoke home.</p>
         <p style="max-width:75ch;margin:0">She is still an active agent, and she teaches other agents across North America through her coaching company, Let's Farm. Every agent on the team works from the same playbook you have seen in this guide: plain answers, real numbers, and nothing signed until you understand it.</p>
       </article>
+      <div id="revWall"></div>
     </div>
     <script>
     /* Keep the first two stats in step with the map data. The numbers in the HTML are the fallback. */
@@ -816,9 +817,33 @@ function answers(){
     ['Areas',areaNames().join(', ')]
   ].filter(r=>r[1]);
 }
+/* ---------- Client reviews: quoted word for word from Google, shortened only where marked with an ellipsis ---------- */
+const REVIEWS=[{"k": "sudhi", "n": "Sudhi B", "y": "2026", "t": ["buyer", "fast"], "q": "… very responsive, transparent, and moved quickly whenever a new listing came up, which helped us secure the right property at a fair price."}, {"k": "evans", "n": "Joseph Evans", "y": "2024", "t": ["sellbuy", "buyer"], "q": "They took the time to listen to our wants, and sent us matches for what we were looking for, and made themselves available for all showings."}, {"k": "evansOffer", "n": "Joseph Evans", "y": "2024", "t": ["offer"], "q": "They provided us with the best way to position our offer and to give us the absolute best chance that the sellers would accept our offer."}, {"k": "iliescu", "n": "Mihail-Liviu Iliescu", "y": "2026", "t": ["buyer", "offer"], "q": "She arranged showings in short notice for more then 40 properties in Hamilton area . She helped us to understand the market value of each of them and to decide for which property it is worth to make an offer."}, {"k": "judge", "n": "Evan Judge", "y": "2024", "t": ["ftb"], "q": "He was very personable, approachable and easy to work with as well, making the process of buying a home for the first time less intimidating."}, {"k": "amanda", "n": "Amanda V", "y": "2019", "t": ["ftb"], "q": "The vision, the knowledge, the advice, and the expertise they provided us truly made our first time home buy experience so comforting."}, {"k": "helen", "n": "Helen Agyapong", "y": "2018", "t": ["ftb"], "q": "She and her team helped me find a home that i could afford and walked me through with all the necessary steps to acquire it."}, {"k": "filip", "n": "Filip Guzina", "y": "2021", "t": ["ftb"], "q": "Very knowledgeable and helpful team especially to first time home buyer. They helped us navigate the challenging waters of home purchase and always responded promptly and insightfully."}, {"k": "tessa", "n": "Tessa Beverley", "y": "2018", "t": ["ftb"], "q": "As a first time home buyer I was so scared and Monica explained everything I needed to know in Detail."}, {"k": "capone", "n": "Robert Capone", "y": "2021", "t": ["ftb"], "q": "We never once felt lost or alone through this process, which is awsome for rookie home buyers like ourselves."}, {"k": "lyons", "n": "Mathew Lyons", "y": "2026", "t": ["sellbuy", "fast"], "q": "They were always quick to respond, thoughtful and provided amazing always-on customer service. We can't recommend them enough. It's true - they never sleep!"}, {"k": "gagne", "n": "Andre Gagne", "y": "2021", "t": ["sellbuy"], "q": "The entire process of selling my house and buying a condo was effortless and without any surprises: the Thapar Team know what they were doing and explained every step in this journey."}, {"k": "whidden", "n": "Carolyn Whidden", "y": "2019", "t": ["sellbuy"], "q": "We both bought and sold with Monica and Ricardo who made the process as easy and stress free as possible."}, {"k": "dacosta", "n": "Sonia Da Costa", "y": "2020", "t": ["sellbuy"], "q": "We sold our home within 2 days for over asking, and purchased our home 5 months later."}, {"k": "flores", "n": "Francisco Flores", "y": "2026", "t": ["sellbuy"], "q": "From staging to listing, selling and purchasing, they made the entire experience seamless."}, {"k": "cassandra", "n": "Cassandra G", "y": "2018", "t": ["invest"], "q": "Ricardo was very patient with us as we took our time to find the best properties and really worked with us to find 2 fantastic investment properties in a span of 2 years."}, {"k": "tigist", "n": "Tigist Ayne", "y": "2019", "t": ["invest"], "q": "We like them so much that we are planning to use their services again for buying an investment property soon."}, {"k": "marine", "n": "Juan Ignacio Marine", "y": "2026", "t": ["buyer", "nopressure"], "q": "We never felt that he was simply trying to sell us something or push us into closing a deal. We always felt respected, heard, and supported throughout the process."}, {"k": "elsa", "n": "Elsa Fernandes", "y": "2019", "t": ["buyer"], "q": "After a frustrating 2 years of searching for the perfect home with a different realtor, we knew we had to change our strategy as things were just not working out for us. … Our experience with the Thapar team has been incredible from start to finish."}, {"k": "toste", "n": "Elizabeth Toste", "y": "2024", "t": ["nopressure"], "q": "She does not rush you out of the office or force you to sign anything …"}, {"k": "mittal", "n": "Rittu Paran Mittal", "y": "2022", "t": ["offer", "buyer"], "q": "They ensured that the deal goes through in hot market of Toronto by working closely with me and tweaking the deal as needed."}, {"k": "najlis", "n": "Gerie Najlis", "y": "2021", "t": ["offer", "buyer"], "q": "He showed great knowledge of the type of property we were looking for and was always able to show market comparisons and other important data with relation to the neighborhood(s), etc ."}, {"k": "robins", "n": "Hellene Robins", "y": "2026", "t": ["closing"], "q": "The team had possible lawyers to choose from if so needed and the one they recommended was excellent."}, {"k": "kautz", "n": "Rene Kautz", "y": "2024", "t": ["buyer", "fast"], "q": "… she was always spot on, reachable basically instantly whenever we had a question or needed help."}, {"k": "sequeira", "n": "Raymond Sequeira", "y": "2018", "t": ["buyer", "ftb"], "q": "Monica and Ricardo worked tirelessly to help us find the perfect place within our budget and with a quick closing."}, {"k": "nerio", "n": "Hector Nerio", "y": "2021", "t": ["buyer"], "q": "While it was not an easy moment to buy, having Ryan and Monica on our corner made our experience much more better than what would’ve been had we not be working with them."}, {"k": "melo", "n": "Lucrecia Melo", "y": "2019", "t": ["ftb", "buyer"], "q": "Ricardo helped me purchase my first home and since then he has been the one I have gone back to help me sell and purchase 2 more homes."}];
+const RV={}; REVIEWS.forEach(r=>{RV[r.k]=r});
+function rcard(r){return `<figure class="pc" style="margin:0"><blockquote style="margin:0;font-size:15.5px;line-height:1.5">\u201c${esc(r.q)}\u201d</blockquote><figcaption class="fine" style="margin:auto 0 0;padding-top:8px"><strong style="color:var(--ink)">${esc(r.n)}</strong> · Google review, ${r.y}</figcaption></figure>`}
+function rq(k){const r=RV[k]; return r?`<figure style="margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--accent);max-width:75ch"><blockquote style="margin:0;font-size:16px;line-height:1.5">\u201c${esc(r.q)}\u201d</blockquote><figcaption class="fine" style="margin:6px 0 0"><strong style="color:var(--ink)">${esc(r.n)}</strong> · Google review, ${r.y}</figcaption></figure>`:''}
+function pickReviews(n){
+  const want=[]; if(S.purpose==='investment')want.push('invest'); if(S.sell==='yes')want.push('sellbuy'); if(S.fthb==='yes')want.push('ftb');
+  const out=[], seen={}, add=r=>{if(r&&!seen[r.n]&&out.length<n){seen[r.n]=1;out.push(r)}};
+  if(want.length){const pools=want.map(t=>REVIEWS.filter(r=>r.t.indexOf(t)>-1)); for(let i=0;i<n;i++) pools.forEach(p=>add(p[i]))}
+  const tailored=out.length>0;
+  ['sudhi','judge','lyons','iliescu','elsa','marine','kautz','gagne','mittal'].forEach(k=>add(RV[k]));
+  return {list:out,tailored};
+}
+function renderReviews(){
+  const el=$('#revWall'); if(!el) return;
+  const p=pickReviews(6);
+  el.innerHTML=`<div class="card" style="margin-top:16px"><p class="eyebrow" style="margin:0 0 4px">Reviews</p>
+    <h3 style="font-size:22px;margin:0 0 6px">What our clients say</h3>
+    <p style="margin:0"><strong>4.6 out of 5</strong> on Google from 304 reviews, and <strong>4.73 out of 5</strong> on RateMyAgent from 105 reviews.</p>
+    ${p.tailored?'<p class="hint" style="margin:6px 0 0">These were chosen to match the answers you gave.</p>':''}
+    <div class="pg">${p.list.map(rcard).join('')}</div>
+    <p class="fine" style="margin-bottom:0">Reviews are quoted word for word from Google. An ellipsis (…) marks where a longer review was shortened.</p></div>`;
+}
 function ledger(){
   const rows=answers();
   $('#ledger').innerHTML=rows.length?`<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`:'<p class="empty">Your answers collect here as you go.</p>';
+  renderReviews();
 }
 
 function clearStep(s){
@@ -1409,6 +1434,7 @@ function buildOffer(){
     <div class="field"><label for="wkC">The most you would pay</label><div class="pre"><span>$</span><input id="wkC" type="number" min="0" step="5000" value="${OF.ceil}"></div></div></div></form>
     <div id="walkOut" style="margin-top:12px" aria-live="polite"></div>`;
   updateWalk();
+  $('#offerCards').insertAdjacentHTML('beforeend',rq('evansOffer'));
 }
 function updateWalk(){
   const box=$('#walkOut'); if(!box||!M) return;
@@ -1459,7 +1485,7 @@ function buildClose(){
     <div class="field"><label for="clT">Title insurance</label><div class="pre"><span>$</span><input id="clT" type="number" min="0" step="25" value="${CL.title}"></div></div>
     <div class="field"><label for="clI">Home inspection</label><div class="pre"><span>$</span><input id="clI" type="number" min="0" step="25" value="${CL.insp}"></div></div>
     <div class="field"><label for="clA">Adjustments <span class="sub">your lawyer's figure</span></label><div class="pre"><span>$</span><input id="clA" type="number" min="0" step="50" value="${CL.adj}"></div></div></div></form>
-    <div id="clOut" style="margin-top:12px" aria-live="polite"></div>`;
+    <div id="clOut" style="margin-top:12px" aria-live="polite"></div>`+rq('robins');
   updateClose();
 }
 function updateClose(){
@@ -1583,6 +1609,7 @@ function buildBra(){
       <article class="pc"><div class="pt"><h4>Referral fees</h4></div><p class="pv">None</p><p>We do not take referral fees from the mortgage brokers, lawyers, inspectors or builders we recommend.</p></article>
       <article class="pc"><div class="pt"><h4>Who looks after you</h4></div><p class="pv">Your agent, backed by the team</p><p>If your agent is unavailable, another agent on the team steps in. You get a reply the same day.</p></article>
     </div>
+    ${rq('toste')}
   </div>
   <details style="margin:0 0 16px"><summary class="fine" style="cursor:pointer;margin:0">Agent: show the real form pages beside each clause</summary>
   <div class="card" style="margin-top:8px"><p class="hint" style="margin:0 0 8px">The form belongs to the Ontario Real Estate Association and is licensed to its members, so it is not built into this page. Choose photos or screenshots of the form, one per page, in order. They stay in this browser tab only and are not uploaded or saved.</p>
@@ -1949,6 +1976,7 @@ function footHTML(){
     ${recap}
     ${agentHTML()}
   </div>
+  <div class="pg">${pickReviews(2).list.map(rcard).join('')}</div>
   <div class="share"><button type="button" class="btn ghost small" id="copy">Copy my answers</button><span id="copied" role="status"></span></div>
   <p class="fine">Copy your answers into an email or message to us so we can pick up from here.</p>
   <textarea id="fallback" readonly hidden aria-label="Your answers, ready to copy"></textarea>
